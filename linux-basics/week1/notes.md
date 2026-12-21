@@ -30,7 +30,7 @@
 ## pipe
 - 'cmd1 | cmd2': output of the first command send to input of second command
 - example : 'find /etc -name "*.conf" 2>/dev/null | wc -l'
-
+- 'cmd1 || cmd2': if first command NOT succesfull start second command
 ## processes
 - 'ps aux': task manager, shows processes (PID, USER, %CPU, %MEM, COMMAND)
 - 'htop': live task manager
@@ -53,3 +53,11 @@
 - stupid typos, ngnix instead of nginx, should check spelling often with all of this terminal work
 - kali vm changed to ubuntu server because of old keys and broken updates 
 - 'ssh -T git@github.com' hung because port 22 was blocked, fixed via port 443 in '~/.ssh/config'
+
+#!/bin/bash: what programm to start script with.
+SRC="$HOME/devops-practice": variable with path to folder we are copying
+DEST="$HOME/backups": variable with folder for archives
+mkdir -p "$DEST":create folder for backups if there is one already do nothing
+tar -czf ... "$SRC":create (c) compressed(z)archive in file(f). name of archive contains date and time, because of this every launch creates new file
+$(date +%Y%m%d-%H%M): command to show year month day - hour minute
+echo "..." all goes through
