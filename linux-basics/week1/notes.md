@@ -10,7 +10,8 @@
 - 'cd','mkdir', 'cp', 'mv', 'rm': move, create directory, copy, rename/move, remove
 - 'cat', 'less', 'head', 'tail': read files, start end
 - 'tail -f file': follow a file in real time (good for logs)
-
+tar  -czf  "$DEST/backup-$(date +%Y%m%d-%H%M).tar.gz"  "$SRC"
+- 'tar' - programm,  '-czf' flags: c = create, z = gzip, f = file (next arg is file name). '$SRC' - what to archive
 ##redirects
 - '>' overwrites a file, '>>' appends at the end
 - '2>/dev/null': hides error messages
